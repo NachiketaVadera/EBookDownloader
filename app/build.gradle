@@ -1,12 +1,15 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 29
+    namespace 'android.nachiketa.ebookdownloader'
+    compileSdk 35
 
     defaultConfig {
         applicationId "android.nachiketa.ebookdownloader"
-        minSdkVersion 24
-        targetSdkVersion 29
+        minSdk 24
+        targetSdk 35
         versionCode 5
         versionName "0.5a"
 
@@ -16,17 +19,17 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
     compileOptions {
         encoding = 'UTF-8'
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
-    lintOptions {
+    lint {
         disable 'GoogleAppIndexingWarning'
     }
 
@@ -37,30 +40,24 @@ android {
 
 dependencies {
     // https://developer.android.com/jetpack/androidx/releases/appcompat
-    implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.0.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 
     // https://github.com/jhy/jsoup/blob/master/CHANGES
-    implementation 'org.jsoup:jsoup:1.11.3'
+    implementation 'org.jsoup:jsoup:1.18.1'
 
     // https://github.com/Shashank02051997/FancyToast-Android/releases
     implementation 'com.github.Shashank02051997:FancyToast-Android:0.1.6'
 
-    // https://github.com/NachiketaVadera/PenAndPaper/releases
-    //implementation 'com.github.NachiketaVadera:PenAndPaper:v0.1.1'
-
     // https://github.com/nhachicha/SnappyDB/blob/master/CHANGELOG.md
     implementation 'com.snappydb:snappydb-lib:0.5.2'
-
-    // https://github.com/EsotericSoftware/kryo/releases
-    //implementation 'com.esotericsoftware:kryo:5.0.0-RC4'
 
     // https://mvnrepository.com/artifact/com.github.f0ris.sweetalert/library
     implementation 'com.github.f0ris.sweetalert:library:1.6.2'
 
     // https://material.io
-    implementation 'com.google.android.material:material:1.2.1'
+    implementation 'com.google.android.material:material:1.12.0'
 
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
 }

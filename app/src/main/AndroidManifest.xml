@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="android.nachiketa.ebookdownloader">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -17,13 +16,16 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
+        android:enableOnBackInvokedCallback="true"
         tools:ignore="AllowBackup"
         tools:replace="android:icon">
         <activity
             android:name=".Recommendations"
+            android:exported="false"
             android:theme="@style/Custom.Light.NoActionBar.FullScreen" />
         <activity
             android:name=".SplashScreen"
+            android:exported="true"
             android:theme="@style/Custom.Light.NoActionBar.FullScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -33,13 +35,16 @@
         </activity>
         <activity
             android:name=".MainActivity"
+            android:exported="false"
             android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".DownloadActivity"
+            android:exported="false"
             android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar" />
         <activity
             android:name=".History"
+            android:exported="false"
             android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar" />
     </application>
 
